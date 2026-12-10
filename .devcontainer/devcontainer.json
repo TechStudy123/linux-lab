@@ -1,0 +1,19 @@
+{
+  "name": "Linux 入門（練習用の Linux pc と社内サーバー web01）",
+  "dockerComposeFile": "compose.yaml",
+  "service": "pc",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "overrideCommand": false,
+  "remoteUser": "student",
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.fontSize": 18,
+        "terminal.integrated.gpuAcceleration": "off",
+        "terminal.integrated.cwd": "/home/student"
+      }
+    }
+  }
+}
