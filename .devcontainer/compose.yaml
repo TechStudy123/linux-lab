@@ -1,0 +1,17 @@
+# 練習用の Linux（pc）と社内サーバー（web01）の2台。どちらも AlmaLinux 10 で、systemd を最初のプロセスとして動かす。
+# 受講者は pc のターミナルを使い、第6章から ssh で web01 に入る（同じ Codespace の中の別の機械）。
+services:
+  pc:
+    build:
+      context: ./pc
+    hostname: pc
+    privileged: true
+    volumes:
+      - ../..:/workspaces:cached
+    command: /usr/sbin/init
+  web01:
+    build:
+      context: ./web01
+    hostname: web01
+    privileged: true
+    command: /usr/sbin/init
