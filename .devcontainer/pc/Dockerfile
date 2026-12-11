@@ -1,5 +1,6 @@
 # 練習用の Linux（pc）。AlmaLinux 10。ユーザー student（パスワード linuxlab・sudo はパスワードを聞く）。
 # man のページを入れるため、dnf の「文書を入れない」設定を外してから入れる（入っていたものは入れ直す）。
+# 教材（リポジトリの materials）をホームの ~/materials に入れる（作るときの場所はリポジトリの直下）。
 FROM almalinux:10
 RUN sed -i '/^tsflags=nodocs/d' /etc/dnf/dnf.conf \
     && dnf install -y \
@@ -11,6 +12,10 @@ RUN sed -i '/^tsflags=nodocs/d' /etc/dnf/dnf.conf \
     && (rpm -q vim-minimal >/dev/null && rpm -e --nodeps vim-minimal || true) \
     && dnf clean all \
     && (mandb -q || true)
+# 時刻は日本の時刻（JST）、言語は英語のまま文字は UTF-8（日本語の教材を less でも読める。エラーの文は講義と同じ英語）
+RUN ln -sf /usr/share/zoneinfo/Asia/Tokyo /etc/localtime && echo "LANG=C.UTF-8" > /etc/locale.conf
+ENV LANG=C.UTF-8
 RUN useradd -m -s /bin/bash -G wheel student \
     && echo 'student:linuxlab' | chpasswd
+COPY --chown=student:student materials /home/student/materials
 CMD ["/usr/sbin/init"]
