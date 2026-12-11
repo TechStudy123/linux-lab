@@ -12,4 +12,5 @@
 | `web01` | 社内サーバー（AlmaLinux 10）。第6章から `ssh` で入ります |
 
 - ユーザーはどちらも `student`、パスワードは `linuxlab` です（練習用。`sudo` でも聞かれます）。
+- 教材は、どちらの機械もホームの `materials` に入っています（元は、このリポジトリの [materials](materials/)）。
 - 使い終わったら Codespace を止めてください（無料枠の時間を使い切らないため）。
