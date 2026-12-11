@@ -1,0 +1,38 @@
+09:00:01 start
+09:00:05 ready
+09:00:28 info job 2 done
+09:00:39 info user logout
+09:00:56 warn retry connect db
+09:01:24 warn retry connect db
+09:01:36 warn slow response 2.1s
+09:01:57 info cache cleared
+09:02:11 info user login
+09:02:25 info job 3 done
+09:02:37 info user login
+09:02:56 info job 2 done
+09:03:24 info user login
+09:03:41 info user logout
+09:04:00 info user logout
+09:04:09 info job 3 done
+09:04:25 info user logout
+09:04:38 info job 2 done
+09:04:52 info cache cleared
+09:05:05 info user logout
+09:05:28 info user login
+09:05:47 warn retry connect db
+09:06:07 info user login
+09:06:21 warn retry connect db
+09:06:39 info user login
+09:07:03 info user logout
+09:07:26 warn slow response 2.1s
+09:07:56 warn slow response 2.1s
+09:08:19 info job 3 done
+09:08:35 info user login
+09:08:52 info job 3 done
+09:09:06 info job 1 done
+09:09:21 info cache cleared
+09:09:48 info user login
+09:10:05 warn retry connect db
+09:10:23 warn retry connect db
+09:12:40 error disk full /var/tmp
+09:12:41 warn job 5 failed
