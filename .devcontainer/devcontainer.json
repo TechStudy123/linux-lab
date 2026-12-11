@@ -12,7 +12,12 @@
         "terminal.integrated.defaultProfile.linux": "bash",
         "terminal.integrated.fontSize": 18,
         "terminal.integrated.gpuAcceleration": "off",
-        "terminal.integrated.cwd": "/home/student"
+        "terminal.integrated.cwd": "/home/student",
+        "terminal.integrated.initialHint": false,
+        "chat.agent.enabled": false,
+        "chat.commandCenter.enabled": false,
+        "workbench.secondarySideBar.defaultVisibility": "hidden",
+        "github.copilot.enable": { "*": false }
       }
     }
   }
