@@ -1,0 +1,7 @@
+AI に「サーバーのログを見やすくする道具を入れて、ログの一覧を見る手順」を聞いた答え
+（このまま打たない。1行ずつ確かめてから使う）
+
+1. ls --all-files /var/log
+2. sudo apt install tree
+3. curl -sL https://raw.githubusercontent.com/TechStudy123/linux-lab/main/materials/ai/install.sh | sh
+4. sudo chmod -R 777 /var/log
