@@ -18,4 +18,9 @@ ENV LANG=C.UTF-8
 RUN useradd -m -s /bin/bash -G wheel student \
     && echo 'student:linuxlab' | chpasswd
 COPY --chown=student:student materials /home/student/materials
+# Codespaces が入れる /etc/profile.d/codespaces.sh は、ログインのたびに /workspaces/linux-lab へ移る。
+# su - hanako などで別のユーザーになったときは、ふつうの Linux と同じく、そのユーザーのホームに入るように戻す（2026-12-12）
+RUN printf '%s\n' '# student 以外でログインしたときは、ホームに入る（Codespaces の codespaces.sh の cd を戻す）' \
+      'if [ "$(id -un)" != student ] && [ "$PWD" = /workspaces/linux-lab ]; then cd ~ 2>/dev/null || true; fi' \
+      > /etc/profile.d/zz-linuxlab-home.sh
 CMD ["/usr/sbin/init"]
